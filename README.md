@@ -8,7 +8,7 @@ This personal port of FaultSeg3D adapts Xinming Wu's original Keras implementati
 - [`utils.py`](utils.py) reads paired seismic volumes and fault labels, standardizes amplitudes, reorders the axes, and returns the original and flipped versions of each sample. Training and validation use the same loading pipeline.
 - [`train.py`](train.py) trains with Adam and binary cross-entropy, logs metrics for both splits, and saves per-epoch checkpoints, the checkpoint with the highest validation Dice, and the final checkpoint.
 - [`predict.py`](predict.py) runs inference on a Netherlands offshore F3 seismic subvolume, restores the original axis order, and saves the probability volume as a NumPy array.
-- [`visualize.py`](visualize.py) displays the seismic volume and the fault probability overlay in linked browser views. [CIGVis](https://github.com/JintaoLee-Roger/cigvis)
+- [`visualize.py`](visualize.py) uses the third-party CIGVis library to display the seismic volume and the fault probability overlay in linked browser views. [CIGVis](https://github.com/JintaoLee-Roger/cigvis)
 - [`plot_metrics.py`](plot_metrics.py) plots training and validation curves from the included CSV.
 
 ## Environment
@@ -67,12 +67,18 @@ FaultSSL supplies the Netherlands offshore F3 seismic input for this example. Th
 
 ![Three F3 seismic slices with the PyTorch model's fault probability overlay](results/F3/result1.png)
 
-*F3 seismic amplitudes from the `F3.npy` file distributed by FaultSSL, shown in grayscale. The colored overlay shows fault probabilities predicted by this PyTorch model.* [FaultSSL dataset source](https://github.com/douyimin/FaultSSL#quick-start)
+*F3 seismic amplitudes from the `F3.npy` file distributed by FaultSSL, shown in grayscale. The colored overlay shows fault probabilities predicted by this PyTorch model. The figure was rendered with CIGVis.* [FaultSSL dataset source](https://github.com/douyimin/FaultSSL#quick-start) · [CIGVis attribution](#cigvis-visualization)
 
 ## Attribution and licensing
 
 - Xinming Wu released the original Keras code. The upstream README points to **CC BY-NC 4.0**. When redistributing adapted upstream material, retain the author credit and links to the original repository and license, identify the PyTorch adaptation, and observe the applicable noncommercial terms. The upstream README directs commercial licensing requests to the authors. [Upstream license statement](https://github.com/xinwucwp/faultSeg#license) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 - The original FaultSeg3D authors provide the synthetic training and validation data. The FaultSSL authors provide the F3 download link. Obtain these datasets from their respective sources and follow the applicable data terms. [FaultSeg3D dataset](https://github.com/xinwucwp/faultSeg#dataset) · [FaultSSL data download](https://github.com/douyimin/FaultSSL#quick-start)
+
+### CIGVis visualization
+
+CIGVis is a third-party visualization library developed by the Computational Interpretation Group (CIG) at the University of Science and Technology of China and released under the MIT License. Credit for the library and its published method belongs to **Jintao Li, Yunzhi Shi, and Xinming Wu**. This project uses CIGVis in `visualize.py` to render the F3 seismic slices and overlay the model's predicted fault probabilities in linked browser views. [Original CIGVis project](https://github.com/JintaoLee-Roger/cigvis) · [MIT License](https://github.com/JintaoLee-Roger/cigvis/blob/main/LICENSE)
+
+Jintao Li, Yunzhi Shi, and Xinming Wu (2025). *CIGVis: An open-source Python tool for the real-time interactive visualization of multidimensional geophysical data*. **Geophysics**, 90(1), F1–F10. [CIGVis paper DOI](https://doi.org/10.1190/geo2024-0041.1)
 
 ## Citation
 
