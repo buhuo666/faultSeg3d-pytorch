@@ -65,6 +65,10 @@ Run `python plot_metrics.py` from the repository root to regenerate the figure f
 
 FaultSSL supplies the Netherlands offshore F3 seismic input for this example. The model in this repository generates the displayed predictions. [FaultSSL repository](https://github.com/douyimin/FaultSSL) · [FaultSSL paper](https://doi.org/10.1190/geo2023-0550.1)
 
+![Three F3 seismic slices with the PyTorch model's fault probability overlay](results/F3/result1.png)
+
+*F3 seismic amplitudes from the `F3.npy` file distributed by FaultSSL, shown in grayscale. The colored overlay shows fault probabilities predicted by this PyTorch model.* [FaultSSL dataset source](https://github.com/douyimin/FaultSSL#quick-start)
+
 ## Attribution and licensing
 
 - Xinming Wu released the original Keras code. The upstream README points to **CC BY-NC 4.0**. When redistributing adapted upstream material, retain the author credit and links to the original repository and license, identify the PyTorch adaptation, and observe the applicable noncommercial terms. The upstream README directs commercial licensing requests to the authors. [Upstream license statement](https://github.com/xinwucwp/faultSeg#license) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
