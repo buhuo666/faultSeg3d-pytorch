@@ -63,7 +63,7 @@ Run `python plot_metrics.py` from the repository root to regenerate the figure f
 2. From the repository root, run `python predict.py`. It loads the included `best.pth` and writes `results/F3/F3_fault.npy`.
 3. Run `python visualize.py` and open the local browser views on ports `8080` and `8081`. The visualization hides fault probabilities below `0.5`. The saved volume retains the continuous probabilities.
 
-FaultSSL supplies the Netherlands offshore F3 seismic input for this example. The model in this repository generates the displayed predictions. [FaultSSL repository](https://github.com/douyimin/FaultSSL) · [FaultSSL paper](https://doi.org/10.1190/geo2023-0550.1)
+The Netherlands offshore F3 seismic input comes from the test-data download shared by the FaultSSL team. Thanks to Yimin Dou, Kewen Li, Minghui Dong, and Yuan Xiao, the authors of FaultSSL, for making the test input available. The model in this repository generates the displayed predictions. [FaultSSL repository](https://github.com/douyimin/FaultSSL) · [FaultSSL paper](https://doi.org/10.1190/geo2023-0550.1)
 
 ![Three F3 seismic slices with the PyTorch model's fault probability overlay](results/F3/result1.png)
 
